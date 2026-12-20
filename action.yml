@@ -1,0 +1,26 @@
+name: "evalschema — JSONL Eval Dataset Validator"
+description: "Validate required fields, unique IDs, enum values, and JSON syntax in JSONL eval datasets."
+author: "farryq"
+branding:
+  icon: "check-square"
+  color: "green"
+
+inputs:
+  file:
+    description: "Path to JSONL eval dataset"
+    required: true
+  require:
+    description: "Comma-separated required field names"
+    required: false
+    default: "prompt,expected"
+  unique-id:
+    description: "Field name that must be unique across rows"
+    required: false
+    default: "id"
+
+runs:
+  using: "composite"
+  steps:
+    - name: Validate eval dataset
+      shell: bash
+      run: npx -y @farryq/evalschema "${{ inputs.file }}" --require "${{ inputs.require }}" --unique-id "${{ inputs.unique-id }}" --ci
