@@ -1,6 +1,6 @@
 {
   "name": "@farryq/evalschema",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Zero-dependency JSONL eval dataset validator — checks required fields, non-empty strings, unique IDs, enum constraints & JSON syntax before spending API credits in CI.",
   "type": "module",
   "license": "MIT",

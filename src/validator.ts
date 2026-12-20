@@ -21,6 +21,7 @@ export interface ValidateOptions {
   required?: string[];
   uniqueId?: string;
   enums?: Record<string, string[]>;
+  maxLens?: Record<string, number>;
   source?: string;
 }
 
@@ -28,6 +29,7 @@ export function validateJsonl(raw: string, options: ValidateOptions = {}): Valid
   const required = options.required ?? [];
   const uniqueId = options.uniqueId;
   const enums = options.enums ?? {};
+  const maxLens = options.maxLens ?? {};
   const source = options.source ?? "evals.jsonl";
 
   const lines = raw.split(/\r?\n/);
@@ -86,6 +88,18 @@ export function validateJsonl(raw: string, options: ValidateOptions = {}): Valid
           code: "EVS-INVALID-ENUM",
           field,
           message: `Field "${field}" value "${valStr}" is not in allowed set [${allowed.join(", ")}].`,
+        });
+      }
+    }
+
+    for (const [field, limit] of Object.entries(maxLens)) {
+      if (typeof obj[field] === "string" && (obj[field] as string).length > limit) {
+        rowOk = false;
+        issues.push({
+          line: lineNo,
+          code: "EVS-TOO-LONG",
+          field,
+          message: `Field "${field}" length ${(obj[field] as string).length} exceeds max ${limit} chars.`,
         });
       }
     }
